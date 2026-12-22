@@ -212,3 +212,8 @@ See [compiled examples](Tests/ManualExamples.lean) and
 
 Start with an issue and a focused branch from `main`. Include the tested
 revision and results in the pull request.
+
+## License
+
+CatSeq-Lean is licensed under the [GNU General Public License, version 3 only](LICENSE)
+(`GPL-3.0-only`).
