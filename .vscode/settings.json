@@ -1,0 +1,43 @@
+{
+  "lean4.automaticallyBuildDependencies": true,
+  "lean4.infoview.autoOpen": true,
+  "lean4.infoview.autoOpenShowsGoal": true,
+  "[lean4]": {
+    "editor.semanticHighlighting.enabled": true
+  },
+  "editor.semanticTokenColorCustomizations": {
+    "rules": {
+      "variable:lean4": "#9CDCFE",
+      "function:lean4": "#E6C07B",
+      "property:lean4": "#CEADF3"
+    }
+  },
+  "editor.tokenColorCustomizations": {
+    "textMateRules": [
+      {
+        "scope": "source.lean4",
+        "settings": { "foreground": "#A7D6C5" }
+      },
+      {
+        "scope": "storage.type.lean4",
+        "settings": { "foreground": "#4EC9B0", "fontStyle": "bold" }
+      },
+      {
+        "scope": "entity.name.function.lean4",
+        "settings": { "foreground": "#E6C07B" }
+      }
+    ]
+  },
+  "terminal.integrated.env.linux": {
+    "PATH": "${userHome}/.elan/bin:${env:PATH}"
+  },
+  "terminal.integrated.env.osx": {
+    "PATH": "${userHome}/.elan/bin:${env:PATH}"
+  },
+  "terminal.integrated.env.windows": {
+    "PATH": "${userHome}\\.elan\\bin;${env:PATH}"
+  },
+  "files.exclude": {
+    ".lake": true
+  }
+}

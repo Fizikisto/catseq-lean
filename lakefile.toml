@@ -1,0 +1,57 @@
+name = "catseq-lean"
+defaultTargets = ["Scheduling", "CatSeq", "Conversion", "Pipeline", "RTMQ", "rtmqPulse"]
+testDriver = "rtmqTests"
+leanOptions = { warningAsError = true }
+
+[[lean_lib]]
+name = "Scheduling"
+
+[[lean_lib]]
+name = "CatSeq"
+roots = ["CatSeq", "CatSeq.Audit"]
+
+[[lean_lib]]
+name = "RTMQ"
+roots = ["RTMQ", "RTMQ.SpecAudit", "RTMQ.Audit"]
+
+[[lean_lib]]
+name = "Conversion"
+roots = ["Conversion", "Conversion.Audit"]
+
+[[lean_lib]]
+name = "Pipeline"
+roots = ["Pipeline.RTMQ", "Pipeline.Audit", "CatSeq.Artifact"]
+
+[[lean_lib]]
+name = "RTMQExamples"
+roots = ["Examples.ClosedLoop"]
+
+[[lean_lib]]
+name = "RTMQTestFixtures"
+roots = [
+  # Wiring
+  "Tests.Features.Wiring", "Tests.Wiring", "Tests.BundleMacrosV45",
+  # Sequencing
+  "Tests.Features.Sequencing", "Tests.FrontendImports", "Tests.FrontendV41", "Tests.FrontendV42", "Tests.ErgonomicDslV44",
+  "Tests.Offset", "Tests.Sequence", "Tests.Entry", "Tests.SampledRamp", "Tests.Negative", "Tests.ManualExamples",
+  # Realtime
+  "Tests.Features.Realtime", "Tests.TypedCallable", "Tests.CallProjection", "Tests.FixedService", "Tests.GpioCall", "Tests.Reactive", "Tests.ErgonomicCall", "Tests.UnifiedCallContractV50", "Tests.UnifiedSeqMV50B", "Tests.UnifiedRTDefV50C",
+  # Boards
+  "Tests.Features.Boards", "Tests.Flex", "Tests.FlexAssembly", "Tests.FlexCall", "Tests.FlexSelect", "Tests.LocalControl", "Tests.Memory", "Tests.Installation", "Tests.DataCache", "Tests.DA8", "Tests.Pdm", "Tests.CsrHigh", "Tests.SourceOperation", "Tests.RspServo", "Tests.DynamicIoV43",
+  # Scheduling
+  "Tests.Features.Scheduling", "Tests.Scheduling", "Tests.SchedulerCheckpointA", "Tests.SchedulerCheckpointB", "Tests.SchedulerCheckpointC", "Tests.SchedulerCheckpointD",
+  "Tests.Template", "Tests.SourceExpr", "Tests.TemplateIsland", "Tests.Lowering", "Tests.Production", "Tests.MachineFixture", "Tests.DeviceHistory", "Tests.ReferenceImages", "Tests.Host", "Tests.HostDevices", "Tests.Conversion", "Tests.Refinement", "Tests.SourceHistory", "Tests.Fragments.Reference", "Tests.Fragments.Contracts", "Tests.Fragments.Link", "Tests.Fragments.Metadata", "Tests.Fragments.Parity",
+  # RTPrograms
+  "Tests.Features.RTPrograms", "Tests.CompilerOwnership", "Tests.Deployment", "Tests.ClockData", "Tests.Receiver", "Tests.Placement", "Tests.MultiDomain", "Tests.DeploymentInstall", "Tests.Composed", "Tests.ServiceImport", "Tests.ServiceLink", "Tests.ServiceDelivery", "Tests.Controller", "Tests.ControllerRf", "Tests.Bootstrap", "Tests.Reentry", "Tests.Handoff", "Tests.Scanner", "Tests.ControllerModel", "Tests.Recovery", "Tests.Onboard", "Tests.MinimalClosedLoop", "Tests.Parametric", "Tests.HostMaster", "Tests.OnboardMaster", "Tests.OnboardDevices", "Tests.PointExecution", "Tests.PointDevices", "Tests.FeedbackMachine", "Tests.FeedbackControl", "Tests.BarrierBudget",
+  # Export
+  "Tests.Features.Export", "Tests.Probes",
+]
+
+[[lean_exe]]
+name = "rtmqPulse"
+root = "Main"
+
+[[lean_exe]]
+name = "rtmqTests"
+root = "Tests"
+needs = ["rtmqPulse"]

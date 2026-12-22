@@ -1,0 +1,52 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Lean: Build project",
+      "type": "process",
+      "command": "${userHome}/.elan/bin/lake",
+      "windows": {
+        "command": "${userHome}\\.elan\\bin\\lake.exe"
+      },
+      "args": [
+        "build"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Lean: Build audit target",
+      "type": "process",
+      "command": "${userHome}/.elan/bin/lake",
+      "windows": { "command": "${userHome}\\.elan\\bin\\lake.exe" },
+      "args": ["build", "RTMQ.Audit"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Lean: Check proof objects",
+      "type": "process",
+      "command": "${userHome}/.elan/bin/lake",
+      "windows": {
+        "command": "${userHome}\\.elan\\bin\\lake.exe"
+      },
+      "args": [
+        "env",
+        "leanchecker",
+        "--fresh",
+        "RTMQ.Audit"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "dependsOn": "Lean: Build audit target",
+      "problemMatcher": []
+    }
+  ]
+}
